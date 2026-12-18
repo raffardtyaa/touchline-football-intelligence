@@ -1,9 +1,12 @@
-import json, math
+import json
+import math
+
 import numpy as np
 import pytest
-from lab.score import matrix, markets, pmf
-from lab.behavior.replay import guest, fixtures, experiment, sample, ROOT, BANDS
+
 from lab.behavior.compare import aligned, compare, divergence
+from lab.behavior.replay import BANDS, ROOT, experiment, fixtures, guest, sample
+from lab.score import markets, matrix, pmf
 
 
 @pytest.mark.parametrize("h,a", [(0.0, 0.0), (0.0, 2.0), (1.3, 0.8), (10.0, 10.0)])
@@ -95,20 +98,20 @@ def test_nonidentifiability():
 
 
 def test_future_pairs():
-    a = dict(
-        kind="public_forecast",
-        match_id="fiction",
-        home_team="A",
-        away_team="B",
-        competition="X",
-        market_period="FT",
-        evidence_ids=["test"],
-        version="v1",
-        observed_at="2020-01-01T09:00:00Z",
-        kickoff="2020-01-01T12:00:00Z",
-        as_of="2020-01-01T08:00:00Z",
-        probabilities={"home": 0.6},
-    )
+    a = {
+        "kind": "public_forecast",
+        "match_id": "fiction",
+        "home_team": "A",
+        "away_team": "B",
+        "competition": "X",
+        "market_period": "FT",
+        "evidence_ids": ["test"],
+        "version": "v1",
+        "observed_at": "2020-01-01T09:00:00Z",
+        "kickoff": "2020-01-01T12:00:00Z",
+        "as_of": "2020-01-01T08:00:00Z",
+        "probabilities": {"home": 0.6},
+    }
     assert aligned(a, a)["probabilities"]["mae"] == 0
     for override in [
         {"match_id": "y"},

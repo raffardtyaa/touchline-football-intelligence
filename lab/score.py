@@ -1,6 +1,7 @@
 """Finite joint distributions. Rows are home scores. Columns are away scores."""
 
 import math
+
 import numpy as np
 
 

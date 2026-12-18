@@ -1,10 +1,12 @@
 """Conditional Engine A. No team-to-xG estimate and no hidden target API."""
 
 import json
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
-from lab.score import matrix, markets
+
+from lab.score import markets, matrix
+
 from .compare import compare, divergence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +24,12 @@ CANDIDATES = {
 def guest(mode):
     if mode not in BANDS:
         raise ValueError("Unknown mode")
-    return dict(active=mode, locked_card_mode="Seimbang", bands=BANDS, forecast=None)
+    return {
+        "active": mode,
+        "locked_card_mode": "Seimbang",
+        "bands": BANDS,
+        "forecast": None,
+    }
 
 
 def fixtures():
@@ -31,25 +38,25 @@ def fixtures():
         kickoff = datetime.fromisoformat(m["kickoff"]).astimezone(
             ZoneInfo("Asia/Jakarta")
         )
-        yield dict(
-            observation_id=f"FIX-{i:03}",
-            observed_at=raw["observed_at"],
-            target_url="https://taqtiq.dev/",
-            competition=m["league"],
-            home_team=m["home"],
-            away_team=m["away"],
-            match_date=str(kickoff.date()),
-            input_fields={
+        yield {
+            "observation_id": f"FIX-{i:03}",
+            "observed_at": raw["observed_at"],
+            "target_url": "https://taqtiq.dev/",
+            "competition": m["league"],
+            "home_team": m["home"],
+            "away_team": m["away"],
+            "match_date": str(kickoff.date()),
+            "input_fields": {
                 "venue": m["venue"],
                 "kickoff": kickoff.isoformat(),
                 "kickoff_tbd": m["kickoffTbd"],
             },
-            output_fields={},
-            interaction_context={"kind": "fixture_only", "access": "guest"},
-            evidence_ids=["E02", "E03"],
-            notes="No observed prediction",
-            confidence=98,
-        )
+            "output_fields": {},
+            "interaction_context": {"kind": "fixture_only", "access": "guest"},
+            "evidence_ids": ["E02", "E03"],
+            "notes": "No observed prediction",
+            "confidence": 98,
+        }
 
 
 def sample():
@@ -73,12 +80,12 @@ def experiment():
     for name, config in CANDIDATES.items():
         result = conditional(xg["home"], xg["away"], config)
         q = result["probabilities"]
-        out[name] = dict(
-            metrics=compare(p, q),
-            odds=compare(obs["model_odds"], result["model_odds"], False),
-            totals=divergence(*[[v[k] for k in buckets] for v in (p, q)]),
-            estimate={k: q[k] for k in p},
-        )
+        out[name] = {
+            "metrics": compare(p, q),
+            "odds": compare(obs["model_odds"], result["model_odds"], False),
+            "totals": divergence(*[[v[k] for k in buckets] for v in (p, q)]),
+            "estimate": {k: q[k] for k in p},
+        }
     return out
 
 

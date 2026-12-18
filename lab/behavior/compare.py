@@ -1,8 +1,9 @@
 """Pure, offline differential metrics. Never fill absent target values."""
 
+from datetime import datetime
+
 import numpy as np
 from scipy.spatial.distance import jensenshannon
-from datetime import datetime
 
 
 def compare(actual: dict, estimate: dict, probability: bool = True) -> dict:
@@ -17,14 +18,14 @@ def compare(actual: dict, estimate: dict, probability: bool = True) -> dict:
     ):
         raise ValueError("Values out of range")
     d = y - x
-    result = dict(
-        n=len(d),
-        mae=float(abs(d).mean()),
-        rmse=float(np.sqrt((d**2).mean())),
-        maximum=float(abs(d).max()),
-        residuals=dict(zip(keys, d.tolist())),
-        missing=sorted(actual.keys() - estimate.keys()),
-    )
+    result = {
+        "n": len(d),
+        "mae": float(abs(d).mean()),
+        "rmse": float(np.sqrt((d**2).mean())),
+        "maximum": float(abs(d).max()),
+        "residuals": dict(zip(keys, d.tolist())),
+        "missing": sorted(actual.keys() - estimate.keys()),
+    }
     if probability:
         result.update(
             mean_signed_pp=float(100 * d.mean()),
