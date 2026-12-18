@@ -1,0 +1,10 @@
+# Data choice · 18 December 2026
+
+E13 [DOCUMENTED] high confidence for the published dataset terms. [OpenFootball football.json](https://github.com/openfootball/football.json) declares public-domain fixture and result JSON with no API key. Ten pinned files from its documented raw links provide five full seasons per league. Source URLs and SHA-256 sidecars are stored beside them. Local evaluation requires no network or API quota. No service guarantee, exact request allowance, odds, shot xG, injuries, lineups, release times or revision history assumed. Standings, role splits and season performance can be derived from completed scores. Use scripts/fetch_history.py only for missing source files and compare the frozen manifest before reusing a run. Changed sources require a new version.
+
+Commercial alternatives reviewed, unused. Prices are page observations, subject to change.
+
+- [API-Football pricing](https://www.api-football.com/pricing) listed 100 free requests per day with limited seasons. Pro showed $16 per month for 7,500 daily requests. Listed fixtures, events, standings, statistics, injuries, lineups, odds and predictions. Per-season historical depth and xG availability remain uncertain. [Terms](https://www.api-football.com/terms) restrict resale and flag third-party licensing. No entitlement inferred from TAQTIQ's advertised source.
+- [Sportmonks pricing](https://www.sportmonks.com/football-api/pricing/) listed €29 monthly for five leagues and 2,000 calls per entity per hour, €99 for 30 and 2,500, €249 for 120 and 3,000. Team statistics, standings, injuries, squads and live fixtures described. Historical archive from €29 as an add-on and advanced xG metrics advertised. Exact seasons and league-specific completeness unverified. [Terms](https://www.sportmonks.com/terms-of-service/) restrict resale, reproduction and storage without consent.
+
+Before any commercial integration obtain suitable rights and verify per-season coverage, timestamps and storage terms. No vendor feed, payment, account or secret was used.

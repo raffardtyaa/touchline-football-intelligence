@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/en.1.json",
+  "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+  "accessed_at": "2026-12-18T06:17:30.753452+00:00",
+  "license": "Public domain, OpenFootball football.json README",
+  "season": "2022-23",
+  "league": "en.1"
+}

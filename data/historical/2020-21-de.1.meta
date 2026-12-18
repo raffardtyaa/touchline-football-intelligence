@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.1.json",
+  "sha256": "74a709c3f800064f26c4d44ec92af9bcd32c6b94ec00ace7cc5b684e8c3c8e74",
+  "accessed_at": "2026-12-18T06:17:29.773413+00:00",
+  "license": "Public domain, OpenFootball football.json README",
+  "season": "2020-21",
+  "league": "de.1"
+}

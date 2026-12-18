@@ -8,3 +8,7 @@ Checks passed for JSON parsing, the 24-row invariant table and 14 distinct compe
 ## M2 · Gates 3–5 and illustrative portion of 7
 
 Created lab/score.py, lab/behavior, normalized fixtures, protocol, mathematical analysis, comparison results, uv lock and tests. Updated ledger and hypotheses. Compared five explicit configurations, 21/21 conditional probability fields inside display precision for independent Poisson. Counterexample demonstrates non-uniqueness. No live pairs. Ran replay and pytest, 9 passed. Next implement independent historical controls, validation and walk-forward scoring.
+
+## M3 · Independent historical validation, gate 8
+
+Resumed after interruption. Verified both prior commits, saved demo metrics and checksums for ten existing OpenFootball files. Kept all original research. Added lab/football data, features, models, evaluation, backtest and report modules, two test suites, source manifests, frozen forecasts, reliability diagram, backtest report and independent model card. Documented vendor and historical-data limitations, updated research protocol, ledger and results. Excluded one awarded result. Eight candidates scored. Regression selected on 686 validation matches, 1,371 held-out matches scored, loss 0.9848. Two full runs produced identical stored files. Pytest 16 passed. Corrected formatting and lint findings. Archive publication times and generalization remain unresolved. Next expose immutable simulations through a tested API and independent interface, then finalize research handoff.

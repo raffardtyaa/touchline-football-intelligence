@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/de.1.json",
+  "sha256": "d104edde48a5e254545eac3d3ed379a09801e1ebcef5c6480e28bc36fcfa202d",
+  "accessed_at": "2026-12-18T06:17:31.795912+00:00",
+  "license": "Public domain, OpenFootball football.json README",
+  "season": "2023-24",
+  "league": "de.1"
+}
