@@ -12,3 +12,5 @@ Scores express evidence for a mechanism across the product. See mathematical_ana
 |H6 Highest probability always primary, 2%|Easy baseline for choice.|E09 describes balanced target despite higher safe probabilities.|Compare within and across groups. Contradicted on example.|
 |H7 Recent data drives rates, 30%|E08 names 60 matches, venue form, table, H2H.|May only populate explanation text. No fitted weights.|Temporal ablations against independent observed xG. Open.|
 |H8 Guest switching updates all cards, 0%|Synchronized state would update visible labels.|E05 fixed text despite panel changes. Possibly asynchronous.|Repeat on another day. Contradicted in session.|
+
+After X2–3, H1 is consistent with all printed probabilities (E12, 99% for arithmetic). Confidence in a product-wide mechanism stays low. H2 and H3 at the fixed nonzero test settings fail the illustration, with near-zero adjustments still possible. H4 fits all nine rows inside the advertised intervals. H5 passes all nine within half a cent. H6 fails because the manual primary has lower probability than the safest choice. H8 fails E05. No live evaluation of H7.

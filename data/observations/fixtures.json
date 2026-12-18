@@ -1,0 +1,602 @@
+[
+  {
+    "observation_id": "FIX-001",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Liga 1 Indonesia",
+    "home_team": "Persik Kediri",
+    "away_team": "Java United",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Brawijaya Stadium",
+      "kickoff": "2026-12-18T15:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-002",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Liga 2",
+    "home_team": "RANS Nusantara",
+    "away_team": "Persis Solo",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Pakansari Stadium",
+      "kickoff": "2026-12-18T15:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-003",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Liga 1 Indonesia",
+    "home_team": "Bali United",
+    "away_team": "PSIM Yogyakarta",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Kapten I Wayan Dipta Stadium",
+      "kickoff": "2026-12-18T19:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-004",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Liga 1 Indonesia",
+    "home_team": "Persita",
+    "away_team": "Persebaya Surabaya",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Utama Sport Center Kelapa Dua",
+      "kickoff": "2026-12-18T19:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-005",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League (Suriah)",
+    "home_team": "Al Taliya",
+    "away_team": "Al Ittihad",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-18T19:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-006",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Saudi Pro League",
+    "home_team": "Al Khaleej Saihat",
+    "away_team": "Al Diriyah",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Prince Mohammed Bin Fahd Stadium",
+      "kickoff": "2026-12-18T20:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-007",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League (Libya)",
+    "home_team": "Al-Ittihad",
+    "away_team": "Al Bashaer Club",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Tripoli International Stadium",
+      "kickoff": "2026-12-18T20:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-008",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League (Sudan)",
+    "home_team": "Al Hilal Port Sudan",
+    "away_team": "Al Merreikh Port Sudan",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-18T21:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-009",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Saudi Pro League",
+    "home_team": "Al Taawon",
+    "away_team": "Al-Faisaly FC",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": "Al-Taawoun Stadium",
+      "kickoff": "2026-12-18T21:45:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-010",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League (Libya)",
+    "home_team": "Military Union SC",
+    "away_team": "Al Hilal",
+    "match_date": "2026-12-18",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-18T23:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-011",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Coupe De France",
+    "home_team": "Nimes",
+    "away_team": "Cannes",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Stade des Antonins",
+      "kickoff": "2026-12-19T00:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-012",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Coupe De France",
+    "home_team": "Nice",
+    "away_team": "Toulouse",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Allianz Riviera",
+      "kickoff": "2026-12-19T00:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-013",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Coupe De France",
+    "home_team": "Reims",
+    "away_team": "Rouen",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Stade Auguste-Delaune",
+      "kickoff": "2026-12-19T00:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-014",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Süper Lig",
+    "home_team": "Amed",
+    "away_team": "Göztepe",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Diyarbakir Stadium",
+      "kickoff": "2026-12-19T00:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-015",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Serie A",
+    "home_team": "Frosinone",
+    "away_team": "Lazio",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "PSC Arena",
+      "kickoff": "2026-12-19T00:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-016",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Eerste Divisie",
+    "home_team": "Waalwijk",
+    "away_team": "Jong Ajax",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Mandemakers Stadion",
+      "kickoff": "2026-12-19T02:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-017",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Bundesliga",
+    "home_team": "Bayern München",
+    "away_team": "Werder Bremen",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Allianz Arena",
+      "kickoff": "2026-12-19T02:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-018",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Serie A",
+    "home_team": "Lecce",
+    "away_team": "Inter",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Stadio Via del Mare",
+      "kickoff": "2026-12-19T02:45:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-019",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Belgian Pro League",
+    "home_team": "Antwerp",
+    "away_team": "OH Leuven",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Bosuilstadion",
+      "kickoff": "2026-12-19T02:45:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-020",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League",
+    "home_team": "Brentford",
+    "away_team": "Newcastle",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Gtech Community Stadium",
+      "kickoff": "2026-12-19T19:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-021",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "La Liga",
+    "home_team": "Sevilla",
+    "away_team": "Racing Santander",
+    "match_date": "2026-12-19",
+    "input_fields": {
+      "venue": "Estadio Ramón Sánchez-Pizjuán",
+      "kickoff": "2026-12-19T20:00:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-022",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Premier League",
+    "home_team": "Liverpool",
+    "away_team": "Tottenham Hotspur",
+    "match_date": "2026-12-20",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-20T00:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-023",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Bundesliga",
+    "home_team": "RB Leipzig",
+    "away_team": "Borussia Dortmund",
+    "match_date": "2026-12-20",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-20T00:30:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  },
+  {
+    "observation_id": "FIX-024",
+    "observed_at": "2026-12-18T06:09:03+00:00",
+    "target_url": "https://taqtiq.dev/",
+    "competition": "Serie A",
+    "home_team": "AS Roma",
+    "away_team": "Juventus",
+    "match_date": "2026-12-20",
+    "input_fields": {
+      "venue": null,
+      "kickoff": "2026-12-20T02:45:00+07:00",
+      "kickoff_tbd": false
+    },
+    "output_fields": {},
+    "interaction_context": {
+      "kind": "fixture_only",
+      "access": "guest"
+    },
+    "evidence_ids": [
+      "E02",
+      "E03"
+    ],
+    "notes": "No observed prediction",
+    "confidence": 98
+  }
+]
