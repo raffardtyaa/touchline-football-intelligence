@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      POSTGRES_USER: touchline
+      POSTGRES_DB: touchline
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local PostgreSQL password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - results:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U touchline -d touchline"]
+      interval: 2s
+      retries: 20
+      timeout: 3s
+volumes:
+  results:
