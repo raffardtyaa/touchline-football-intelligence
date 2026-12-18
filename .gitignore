@@ -17,3 +17,4 @@ playwright-report/
 test-results/
 data/private/
 *.pem
+web/next-env.d.ts

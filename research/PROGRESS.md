@@ -16,3 +16,7 @@ Resumed after interruption. Verified both prior commits, saved demo metrics and 
 ## M4 · Serving snapshots
 
 Implemented versioned FastAPI API, Pydantic response validation, SQLAlchemy shortlist, migration, database Compose service, batch, historical team summaries, comparison and conditional endpoints. Added API reference and tests. PostgreSQL 16 container healthy, migration at 0001 and Alembic check clean. Rollback test passed insert, edit, read and delete. SQLite migration passed. Fixed the single vs batch timestamp encoding mismatch after an initial 18/19 run. All 19 tests then passed. Starlette warns about the test client's httpx dependency. Next build the dashboard against the existing locked web dependencies and verify its controls.
+
+## M5 · Touchline research interface
+
+Used the existing Next.js lockfile, added self-hosted DM Sans and a formatter, and built responsive match, explorer, shortlist, performance and evidence views. Added UI guide and Playwright checks. Two Node tests passed. Next production build and type checking passed. Reviewed desktop and mobile screenshots. The initial browser check misquoted the frozen Elo number, corrected the assertion to read the snapshot. Browser checks passed at 1366, 1024, 768, 390 and 320 pixels, with model switching, outcome reveal, shortlist editing after reload, filters, batch, calibration and research scenario. Remaining tasks are the feature-specific reports, local launch and delivery checks. No private TAQTIQ activity.
