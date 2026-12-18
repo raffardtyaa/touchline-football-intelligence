@@ -1,7 +1,7 @@
 """Quota reservations commit before HTTP. A failed page never partially updates a scope."""
 
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from sqlalchemy import select, update
@@ -15,6 +15,7 @@ from .provider import (
     ACTIVE,
     FINAL,
     PROVIDER,
+    WIB,
     ZONE,
     Failure,
     Settings,
@@ -123,7 +124,10 @@ def merge(conn, raw, scope, now):
         old = previous.get(key, {})
         if (
             old.get("status") in FINAL
-            and new["status"] not in FINAL
+            and (
+                new["status"] not in FINAL
+                or ("score" in new["missing"] and "score" not in old["missing"])
+            )
             or old.get("updated")
             and new["updated"]
             and old["updated"] > new["updated"]
@@ -160,10 +164,6 @@ def merge(conn, raw, scope, now):
         if scope == "live":
             criterion = fixtures.c.status.in_(ACTIVE)
         else:
-            from datetime import datetime
-
-            from .provider import WIB
-
             start = int(datetime.fromisoformat(scope).replace(tzinfo=WIB).timestamp())
             criterion = fixtures.c.kickoff.between(start, start + 86399)
         conn.execute(
@@ -305,9 +305,13 @@ class Sync:
             reason = None
             if b["blocked"] > now:
                 reason = "cooldown"
+            # A future date turns into today's hourly job at midnight WIB.
+            due = job.get("next_at", 0)
+            if job and not job["failures"]:
+                due = min(due, job["attempt"] + interval(scope, now, self.cfg))
             if (
                 job
-                and now < job["next_at"]
+                and now < due
                 and (not manual or job["failures"] or now - job["attempt"] < 60)
             ):
                 reason = "cached" if not job["failures"] else "backoff"
@@ -448,7 +452,27 @@ class Sync:
         if self.cfg.blocker:
             return {"provider": self.cfg.blocker}
         output = {}
-        for scope in plan(view, self.clock(), days or self.cfg.days):
+        now = self.clock()
+        scopes = list(plan(view, now, days or self.cfg.days))
+        with self.db.connect() as c:
+            known = {j["scope"]: j for j in records(c, jobs, jobs.c.scope.in_(scopes))}
+        # Complete partial manual ranges before re-spending quota on fresh dates.
+        if manual and view in ("upcoming", "finished"):
+            missing = [s for s in scopes if not fresh(known.get(s), now, self.cfg)]
+            scopes = missing or scopes
+        for scope in scopes:
+            job = known.get(scope)
+            if (
+                not manual
+                and job
+                and now < job["next_at"]
+                and (
+                    job["failures"]
+                    or now < job["attempt"] + interval(scope, now, self.cfg)
+                )
+            ):
+                output[scope] = "cached"
+                continue
             if stop and stop.is_set():
                 break
             output[scope] = self.run(scope, manual)

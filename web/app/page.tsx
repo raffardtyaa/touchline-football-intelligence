@@ -30,7 +30,7 @@ const tabs = [
   ["Research evidence", BookOpen],
 ] as const;
 export default function Dashboard() {
-  const [tab, setTab] = useState(0),
+  const [tab, setTab] = useState(1),
     [nav, toggle] = useState(false),
     [id, setId] = useState("16796996a48a21a3"),
     [model, setModel] = useState("Regression");
@@ -131,7 +131,7 @@ export default function Dashboard() {
               <Database size={16} />
               OpenFootball
             </div>
-            <p>2 leagues · 5 seasons</p>
+            <p>Archive · 2 leagues · 5 seasons</p>
           </div>
           <a href="/v1/project" download>
             <Download size={16} /> Project files
@@ -146,7 +146,11 @@ export default function Dashboard() {
               <b>{tabs[tab][0]}</b>
             </div>
             <div className="status">
-              <i /> Historical data
+              {tab === 1
+                ? "Asia/Jakarta · WIB"
+                : tab === 4
+                  ? "Public evidence"
+                  : "Historical data"}
             </div>
           </div>
           {error && (

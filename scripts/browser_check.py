@@ -39,6 +39,7 @@ def run(port):
         def fit():
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 
+        navigate("Match analysis")
         expect(page.locator(".color0")).to_have_text(home("Regression"), timeout=20000)
         expect(page.locator(".matrix span")).to_have_count(49)
         button("Show result").click()
@@ -55,12 +56,14 @@ def run(port):
         button("Save note").click()
         expect(button("Save note")).to_be_disabled()
         page.reload()
+        navigate("Match analysis")
         expect(button("Saved")).to_be_visible(timeout=15000)
         navigate("Shortlist")
         expect(page.get_by_placeholder("Add a note")).to_have_value("Regression check")
         button("Remove Arsenal FC").click()
         expect(page.get_by_text("0 matches", exact=True)).to_be_visible()
         navigate("Match explorer")
+        button("History").click()
         page.get_by_label("Competition").select_option("de.1")
         page.get_by_label("Season").select_option("2024-25")
         page.get_by_label("Find a team").fill("Dortmund")

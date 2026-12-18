@@ -5,6 +5,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     Column,
+    Index,
     Integer,
     String,
     Table,
@@ -34,7 +35,6 @@ def register(metadata):
         Column("stats_at", BigInteger),
         UniqueConstraint("provider", "external_id", name="uq_source_fixture"),
     )
-    from sqlalchemy import Index
 
     Index("ix_schedule", fixtures.c.provider, fixtures.c.kickoff)
     seasons = Table(

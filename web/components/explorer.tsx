@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Search, Bookmark, Trash2 } from "lucide-react";
 import {
   api,
+  time,
+  inRange,
   club,
   date,
   pct,
@@ -11,6 +13,7 @@ import {
   type Fixture,
   type Save,
 } from "./domain";
+import { MatchExplorer, Dates } from "./current";
 import { Select } from "./atoms";
 type Props = {
   list: Fixture[];
@@ -19,7 +22,16 @@ type Props = {
   short: boolean;
   save: (id: string, note?: string) => void;
 };
-export function Explorer({ list, saved, open, short, save }: Props) {
+export function Explorer(props: Props) {
+  const archive = <Archive {...props} />;
+  return props.short ? archive : <MatchExplorer history={archive} />;
+}
+function Archive({ list, saved, open, short, save }: Props) {
+  const [country, choose] = useState(""),
+    [from, setFrom] = useState(""),
+    [to, setTo] = useState(""),
+    [status, setStatus] = useState("");
+
   const [query, q] = useState(""),
     [league, l] = useState(""),
     [season, s] = useState(""),
@@ -32,6 +44,11 @@ export function Explorer({ list, saved, open, short, save }: Props) {
     league,
     season,
     query,
+  ).filter(
+    (x) =>
+      (!country || country === (x.league === "en.1" ? "England" : "Germany")) &&
+      inRange(x.kickoff, from, to) &&
+      (!status || status === "FT"),
   );
   const start =
     Math.min(page, Math.max(0, Math.ceil(rows.length / 12) - 1)) * 12;
@@ -56,8 +73,17 @@ export function Explorer({ list, saved, open, short, save }: Props) {
   }
   return (
     <>
-      <p className="eyebrow">Historical forecasts</p>
-      <h1>{short ? "Shortlist" : "Match explorer"}</h1>
+      {short ? (
+        <>
+          <p className="eyebrow">Historical forecasts</p>
+          <h1>Shortlist</h1>
+        </>
+      ) : (
+        <div className="row wrap mt-5">
+          <h2>Historical forecasts</h2>
+          <small>OpenFootball · Frozen archive · 2022/23 – 2024/25</small>
+        </div>
+      )}
       <div className="filters">
         <label className="search">
           <Search size={17} />
@@ -94,6 +120,44 @@ export function Explorer({ list, saved, open, short, save }: Props) {
             "2022-23": "2022/23 · validation",
           }}
         />
+        {!short && (
+          <>
+            <Select
+              label="Country"
+              value={country}
+              change={(x) => {
+                choose(x);
+                reset();
+              }}
+              options={{
+                "": "All countries",
+                England: "England",
+                Germany: "Germany",
+              }}
+            />
+            <Select
+              label="Match status"
+              value={status}
+              change={(x) => {
+                setStatus(x);
+                reset();
+              }}
+              options={{ "": "All statuses", FT: "Full time" }}
+            />
+            <Dates
+              from={from}
+              to={to}
+              setFrom={(x) => {
+                setFrom(x);
+                reset();
+              }}
+              setTo={(x) => {
+                setTo(x);
+                reset();
+              }}
+            />
+          </>
+        )}
       </div>
       <article>
         <div className="row mb-3">
@@ -211,8 +275,8 @@ function Row({
     <>
       <tr>
         <td>
-          {date(r.kickoff)}
-          <small className="block">{leagues[r.league]}</small>
+          {date(r.kickoff)} · {time(r.kickoff)}
+          <small className="block">{leagues[r.league]} · FT</small>
         </td>
         <td>
           <button className="link" onClick={() => open(r.id)}>

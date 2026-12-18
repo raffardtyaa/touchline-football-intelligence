@@ -1,5 +1,6 @@
 """Private API over the local cache. Only explicit POSTs and the worker spend requests."""
 
+from collections import Counter
 from contextlib import asynccontextmanager
 from datetime import datetime
 from threading import Event, Thread
@@ -46,6 +47,13 @@ def status(c, service, scopes):
     latest = max([j["success"] or 0 for j in tasks.values()], default=0)
     blocked = cfg.blocker
     heartbeat = b.get("heartbeat", 0)
+    last_event = (
+        c.execute(
+            select(events).where(where(events)).order_by(events.c.id.desc()).limit(1)
+        )
+        .mappings()
+        .first()
+    )
     state = (
         "blocked"
         if blocked
@@ -66,6 +74,7 @@ def status(c, service, scopes):
         "jobs": list(tasks.values()),
         "expected": len(scopes),
         "fresh": len(ok),
+        "last_event": dict(last_event) if last_event else None,
         "worker": bool(service.worker and heartbeat and now - heartbeat < 180),
         "heartbeat": heartbeat or None,
         "blocked_until": b.get("blocked", 0) if b.get("blocked", 0) > now else None,
@@ -82,7 +91,8 @@ def board(service, view, days):
     scopes = list(plan(view, now, days))
     midnight = int(datetime.combine(today, datetime.min.time(), WIB).timestamp())
     criterion = {
-        "live": fixtures.c.status.in_(ACTIVE),
+        "live": fixtures.c.status.in_(ACTIVE)
+        & (fixtures.c.kickoff >= midnight - 172800),
         "upcoming": fixtures.c.kickoff.between(
             midnight, midnight + (days + 1) * 86400 - 1
         )
@@ -106,6 +116,31 @@ def board(service, view, days):
                 select(snapshots).where(snapshots.c.version == VERSION)
             ).mappings()
         }
+        played = Counter()
+        counts = Counter()
+        if view == "upcoming":
+            eligible = {
+                m["league"]
+                for m in matches
+                if compatible(m, cat.get((m["league"], m["season"])))
+            }
+            f = fixtures.c
+            for league, year, h, a in c.execute(
+                select(f.league, f.season, f.home_id, f.away_id).where(
+                    where(fixtures),
+                    f.league.in_(eligible),
+                    f.status == "FT",
+                    f.confirmed.is_(True),
+                    f.home_score.is_not(None),
+                    f.away_score.is_not(None),
+                    f.kickoff < now - 172800,
+                    f.changed < now,
+                    f.first_final < now,
+                )
+            ):
+                counts[league, year] += 1
+                played[league, year, h] += 1
+                played[league, year, a] += 1
         output = []
         for m in matches:
             scope = "live" if view == "live" else str(day(m["kickoff"]))
@@ -138,6 +173,12 @@ def board(service, view, days):
                     if not m["fresh"]
                     else INSUFFICIENT
                     if not compatible(m, season)
+                    or counts[m["league"], m["season"]] < 90
+                    or min(
+                        played[m["league"], m["season"], t]
+                        for t in (m["home_id"], m["away_id"])
+                    )
+                    < 8
                     else "Forecast window closed"
                     if now > m["kickoff"] - 86400
                     else "Check eligibility"
@@ -174,6 +215,20 @@ def coverage(service, country, current):
                 flags["historical_results"] = True
             if state in ACTIVE and None not in (h, a):
                 flags["live_scores"] = True
+        # A returned team split establishes evidence for this season only.
+        for league, year, stats in c.execute(
+            select(fixtures.c.league, fixtures.c.season, fixtures.c.statistics).where(
+                where(fixtures),
+                fixtures.c.confirmed.is_(True),
+                fixtures.c.stats_at.is_not(None),
+            )
+        ):
+            if not stats:
+                continue
+            flags = observed.setdefault((league, year), {})
+            flags["team_statistics"] = True
+            if any("expected_goals" in line for line in stats.values()):
+                flags["expected_goals"] = True
         for r in rows:
             flags = r["capabilities"]
             flags.update(observed.get((r["league"], r["season"]), {}))

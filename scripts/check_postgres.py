@@ -29,5 +29,31 @@ with engine.connect() as conn, conn.begin() as outer:
     assert items.list()[0]["note"] == "edit"
     items.remove(key)
     assert all(item["fixture"] != key for item in items.list())
+    # Use recorded local test shapes and MockTransport inside this transaction only.
+    from sqlalchemy.exc import DBAPIError
+
+    from lab.api.storage import budget, fixtures, snapshots
+    from lab.current.predict import generate
+    from tests.test_current import Harness, history, ready
+
+    for table in (fixtures, snapshots, budget):
+        assert conn.scalar(select(table).limit(1)) is None, (
+            "Use an empty integration database"
+        )
+    service = Harness(RollbackOnly())
+    fid = ready(service, history())
+    result = generate(service.s, fid)
+    assert result["prediction"]["prior"] == 131
+    assert generate(service.s, fid) == result
+    assert service.match()["snapshot"] == result
+    try:
+        with conn.begin_nested():
+            conn.execute(snapshots.update().values(created=0))
+    except DBAPIError as e:
+        assert "Predictions are immutable" in str(e.orig)
+    else:
+        raise AssertionError("Snapshot update was accepted")
     outer.rollback()
-print("PostgreSQL shortlist insert, upsert, list and delete passed")
+print(
+    "PostgreSQL shortlist, provider ingestion, forecast and immutability checks passed. All writes rolled back."
+)

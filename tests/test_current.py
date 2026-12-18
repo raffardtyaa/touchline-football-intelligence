@@ -314,6 +314,8 @@ def test_catalog_and_statistics(feed):
         reply([{"team": {"id": 1}, "statistics": [{"type": "Shots", "value": 5}]}]),
     )
     assert feed.match("finished")["statistics"] == {"1": {"Shots": 5}}
+    flags = coverage(feed.s, "Indonesia", True)["seasons"][0]["capabilities"]
+    assert flags["team_statistics"] and flags["expected_goals"] is None
     feed.now += 100
     feed.run("catalog", reply([]), result="empty_catalog")
     assert not coverage(feed.s, "Indonesia", True)["seasons"][0]["verified"]
@@ -414,3 +416,95 @@ def test_history_validation_and_team_mapping(feed):
     bad["fixture"]["timestamp"] += 10
     feed.run(SCOPE, reply([bad]), result="invalid_response")
     assert not feed.read()["matches"]
+
+
+def test_manual_long_window_continues_after_limit(db):
+    h = Harness(db, minute=3)
+    for _ in range(5):
+        h.queue.extend([reply([]) for _ in range(3)])
+        h.s.refresh("upcoming", 14, manual=True)
+        h.now += 70
+    assert len({r.url.params["date"] for r in h.calls}) == 15
+    assert board(h.s, "upcoming", 14)["meta"]["state"] == "fresh"
+
+
+def test_worker_first_sweep_and_midnight(feed):
+    feed.queue = [reply([league()]), *[reply([]) for _ in range(11)]]
+
+    class OneSweep:
+        done = False
+
+        def is_set(self):
+            return self.done
+
+        def wait(self, _):
+            self.done = True
+
+    feed.s.loop(OneSweep())
+    meta = feed.read()["meta"]
+    assert meta["heartbeat"] == T and meta["state"] == "fresh" and not meta["worker"]
+    assert len(feed.calls) == 12
+    feed.now += 3601
+    feed.queue = [reply([])]
+    assert feed.s.run("2025-12-02") == "ok"
+
+
+def test_overlap_and_shared_backoff(feed):
+    assert feed.s.acquire("live", False, "first")[0] is None
+    assert feed.s.run("catalog") == "busy" and not feed.calls
+    feed.now += 190
+    feed.run("live", reply([]))
+    assert not feed.s.cfg.blocker
+
+
+def test_catalog_missing_history_and_status_api(feed):
+    feed.queue = [reply([league()]), reply([]), reply([]), reply([fixture()])]
+    with TestClient(create_app(feed.s.db, feed.s)) as c:
+        assert c.post("/v1/current/sync?view=catalog").json() == {"catalog": "ok"}
+        assert c.get("/v1/current/catalog?country=England").json()["seasons"][0][
+            "verified"
+        ]
+        assert c.post("/v1/current/sync?view=upcoming&days=2").json()[SCOPE] == "ok"
+        m = c.get("/v1/current/fixtures?view=upcoming&days=2").json()["matches"][0]
+        assert m["availability"] == INSUFFICIENT
+        assert c.post("/v1/current/predict/" + m["id"]).json()["reason"] == INSUFFICIENT
+        assert (
+            c.post("/v1/current/statistics/" + m["id"]).json()["result"]
+            == "not_eligible"
+        )
+
+
+def test_postponed_prediction_never_reassigned(feed):
+    key = ready(feed, history())
+    first = generate(feed.s, key)
+    assert first["created"] == feed.now
+    feed.run("2025-12-04", reply([fixture(kick=T + 259200)]))
+    assert not feed.match()["snapshot"]
+    assert generate(feed.s, key)["reason"] == "schedule_or_identity_changed"
+
+
+def test_migrated_database_preserves_shortlist_and_blocks_rewrites(
+    tmp_path, monkeypatch
+):
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy.exc import IntegrityError
+
+    from lab.api.storage import Shortlist
+
+    url = "sqlite:///" + str(tmp_path / "upgrade.sqlite")
+    monkeypatch.setenv("DATABASE_URL", url)
+    cfg = Config("alembic.ini")
+    command.upgrade(cfg, "0001")
+    db = create_engine(url)
+    saved = Shortlist(db)
+    saved.put("16796996a48a21a3", "retained")
+    command.upgrade(cfg, "head")
+    assert saved.list()[0]["note"] == "retained"
+    h = Harness(db)
+    key = ready(h, history())
+    generate(h.s, key)
+    for stmt in (snapshots.update().values(created=1), snapshots.delete()):
+        with pytest.raises(IntegrityError), db.begin() as c:
+            c.execute(stmt)
+    db.dispose()
