@@ -13,3 +13,7 @@ Engine A remains the public illustration and behavioral evidence workflow. Engin
 ## Audit
 
 The database preserves each forecast, input identities, score evidence and availability times. A repeated request returns the same version. A changed kickoff or participant prevents reuse and evaluation under the changed identity. A matching regulation FT snapshot can be scored on read using the realized class and natural-log loss. ET and penalty decisions are outside this target. Historical shortlist entries never point to these current rows. No real current forecasts exist in the delivered database. No equivalence to TAQTIQ has been measured.
+
+## Optional market comparisons
+
+Production feature building, fitting and immutable forecast creation still consume no bookmaker prices. The separate [comparison and validation protocol](market_comparison.md) applies source, receipt and prediction cutoffs. The later decision-time EV panel uses a stored model and current offer. This panel never edits the forecast or assigns a safety classification. The independent model and the public TAQTIQ illustration remain separate.

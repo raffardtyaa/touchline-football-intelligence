@@ -15,3 +15,11 @@
 **Backtest** reports the two held-out seasons. Use the group selector for a league, season or combination. The green row is the validation winner. The smallest test loss may be elsewhere. Calibration diagrams show counts and uncertainty. No live accuracy or commercial odds comparison is implied.
 
 **Research evidence** compares one watermarked public illustration with conditional calculations. Sliders change hypothetical intensities. The replay of public mode labels does not produce picks. No prediction is attached to the 24 public fixture listings. Project files contains the research notes, code, original research exhibits, frozen input records and tests when the archive is prepared.
+
+## Comparing bookmakers
+
+In **Match explorer → Competition coverage**, refresh the API-Football catalog and choose **Verify sports** for The Odds API. Check each competition's season and secondary status separately. If a provider key is missing its controls explain why they are unavailable. Historical analysis remains usable.
+
+Open **Markets & team data** on a current fixture. **Reload cache** stays local. **Fetch** uses the relevant provider allowance. Check the team reports, then compare bookmaker prices on one market line at a time. Read overround and fair market separately from the independent model. First seen can be later than the bookmaker's actual opening. The 1X2 EV estimate uses the displayed price and the saved model, with the later decision time shown. A price that goes stale loses its candidate. Historical imports are optional, consume credits and stay in price history.
+
+In **Backtest** the final panel shows paired current forecasts, held-out count and the chronological market comparison. Until the sample is sufficient the panel withholds performance figures.

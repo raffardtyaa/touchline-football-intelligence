@@ -44,3 +44,21 @@ This section is independent of the TAQTIQ observations above. [DOCUMENTED] The [
 4. For an empty result check scope, time zone, season dates, current filter, official name, plan restrictions, errors and rate limits before making a negative claim. Older catalog rows remain marked as cached if a later successful catalog omits them.
 
 OpenFootball includes 3,429 eligible results and one excluded awarded game from ten files covering two leagues and five seasons. The History view exposes 2,057 frozen validation and test forecasts. Training-only results remain in the preserved archive.
+
+## Two-provider coverage matrix · 18 December 2026
+
+The [published sports list](https://the-odds-api.com/sports-odds-data/sports-apis.html) contained 68 distinct soccer-prefixed keys in the inspected page, including futures categories. There was no Indonesia label. The number of active competitions is unknown. Public names are candidates only. Live authentication was unavailable for both providers.
+
+| Competition | API-Football public evidence | The Odds API public evidence | Active season, fixture and market verification |
+|---|---|---|---|
+| Indonesia Liga 1 | Listed | No Indonesian listing found | Unverified. No secondary mapping enabled. |
+| Indonesia Liga 2 | Listed | No Indonesian listing found | Unverified. No secondary mapping enabled. |
+| Indonesian cups and Liga Nusantara | See directory labels above | No Indonesian listing found | Unverified. No secondary mapping enabled. |
+| England Premier League | Listed | soccer_epl candidate | Unverified, requires active sports response and unique event |
+| Germany Bundesliga | Listed | soccer_germany_bundesliga candidate | Unverified, requires active sports response and unique event |
+
+The runtime matrix has two levels. Competition coverage lists API-Football season flags and observed capabilities alongside independent secondary discovery. Markets & team data expands a fixture to show source, league, season, canonical context, per-endpoint availability, attempts, records and actual returned price sets. A verified sport alone establishes neither market availability nor a fixture match. Inactive, missing, unmapped, expired or unsuccessfully refreshed sports cannot trigger a secondary prices request. A provider failure leaves the other provider's cache and quota independent.
+
+### Adding a verified mapping
+
+The built-in candidates are England / Premier League, Germany / Bundesliga, Spain / La Liga, Italy / Serie A and France / Ligue 1. Other competitions require an explicit reviewed mapping. Use the backend-only ODDS_MAPPING_FILE path to a private JSON array. Each element has country and competition as exact API-Football labels, sport as the soccer key seen in authenticated discovery, evidence as a nonempty review reference, and an optional teams object mapping exact secondary labels to verified positive API-Football team IDs. Do not store credentials in this file. The service still requires a fresh, active sport and matching fixture after the mapping loads. An invalid file disables the secondary adapter. Never substitute another country's sport key to enable Indonesia.

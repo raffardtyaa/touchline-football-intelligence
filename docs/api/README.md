@@ -1,6 +1,6 @@
-# Local API 1.1
+# Local API 1.2
 
-Run from repository root after Alembic upgrade. FastAPI exposes JSON Schema at /openapi.json and a browser explorer at /docs on its loopback port. Private research use only. Historical and research routes stay offline. Only configured current sync operations call API-Football. A single user owns this database. Keep it on loopback or behind an authenticated private preview. No shared multi-tenant access controls.
+Run from repository root after Alembic upgrade. FastAPI exposes JSON Schema at /openapi.json and a browser explorer at /docs on its loopback port. Private research use only. Historical and research routes stay offline. Configured synchronization operations can contact API-Football and explicit market operations can contact The Odds API. A single user owns this database. Keep it on loopback or behind an authenticated private preview. No shared multi-tenant access controls.
 
 | Method and path | Contract |
 |---|---|
@@ -31,3 +31,23 @@ All routes below are under /v1/current. GET requests read local cache only. No c
 | POST /predict/{key} | Validate and save the first eligible independent snapshot or return a reason. Repeated requests reuse the immutable snapshot. There is no provider request. |
 
 Current keys are 32 lowercase hex characters. Historical IDs remain 16 characters. Malformed paths or view parameters return 422. The server reports meta.state, blocker, last_success, latest event, applicable jobs, expected/fresh counts, quota use, blocked_until and worker heartbeat. Use each job's result and next_at for retry timing. See the [sync guide](../../research/data_synchronization.md) for interpretation.
+
+## Market API
+
+These private routes are under /v1/markets. The fixture key is the 32-character canonical identifier from /v1/current/fixtures. GET is local. POST initiates manual work within the appropriate budget. No request accepts a client credential. Unknown fixture IDs return 404, invalid paths or timestamp combinations return 422. A successful HTTP response can still report a blocked or failed provider action.
+
+| Route | Behavior |
+|---|---|
+| GET /sports | Secondary discovery state, active and inactive soccer rows when verified, region, archive switch and local credit reservation count. |
+| POST /sports | Refresh the authenticated sport list. No implicit odds call. |
+| GET /{key} | Competition, season, kickoff, fixture coverage, endpoint states, team reports, latest quotes, archive_quotes, immutable history, frozen model and optional positive-EV candidate. Provider update and receipt times use UTC seconds. |
+| POST /{key}/standings | Fetch the fixture league and season standings. |
+| POST /{key}/home_stats or /{key}/away_stats | Fetch the selected provider team ID and season totals. |
+| POST /{key}/lineups or /{key}/injuries | Fetch starting lineups or reported absences within the fixture. |
+| POST /{key}/odds | API-Football pre-match bookmaker prices. |
+| POST /{key}/bookmakers | The Odds API pre-match comparison, conditional on active discovery, identity and a fresh fixture. |
+| POST /{key}/archive?at={unix_seconds} | Explicit archived odds request with backend entitlement switch enabled. Requested time must be in the past before kickoff. |
+| GET /validation | Paired walk-forward evaluation per source. An insufficient cohort returns null metrics. |
+| GET /log | Latest 50 attempts across both provider namespaces, with sanitized codes and counts. |
+
+The existing current catalog now returns secondary status and verified sport key per season. The existing final-statistics operation exposes only values the source returned, including per-team expected_goals when present. Coverage flags and observed values have different meanings. The prices response retains raw implied shares for audit. Use fair for market comparisons. Model probabilities, market probabilities, expected value and decision time are separate response properties.
