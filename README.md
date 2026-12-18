@@ -7,9 +7,19 @@ A public-evidence investigation and an independent football forecasting lab. **S
 | Can the public illustration be reproduced? | At the two printed xG values, independent Poisson matches 21/21 displayed probability fields within 0.05 percentage points. | One illustration, correlated fields, zero verified live pairs. The rate estimator and production algorithm are unknown. |
 | Does the independent predictor beat a simple baseline? | On 1,371 held-out matches, validation-selected regression had 1X2 log loss 0.9848 versus 1.0774 for league venue averages. | Two leagues, two test seasons, retrospective data. Model choice used a separate validation season. |
 
+## Match explorer and current data
+
+Touchline opens on **Upcoming** with separate **Live**, **Finished** and **History** views. The shipped dashboard contains verified OpenFootball history. Current API-Football access remains unverified because no key was configured. A blocked feed means unknown match counts. No synthetic fixture is displayed.
+
+1. Build the application below. For current coverage obtain a direct key at the [API-Football dashboard](https://dashboard.api-football.com/). Confirm that your plan covers the needed seasons. The free tier limits season access. No purchase has been made.
+2. Set FOOTBALL_DATA_PROVIDER=api-football and inject API_FOOTBALL_KEY privately into the backend runtime using a secret manager. The included .env.example is a list of names and safe defaults. The launcher reads exported variables. Keep secrets out of web builds, URLs, source files, shell history and messages.
+3. Start or restart the service. Use **Competition coverage → Refresh catalog** and inspect Indonesia with current and all seasons. Check **Refresh** in each view. The default active worker uses a conservative 95 requests per UTC day and polls scores every 30 minutes. Scores expire after two minutes, so many reads show last-known information. Set FOOTBALL_AUTO_SYNC=false for manual-only checks. A running preview is required for automatic updates.
+
+See [provider comparison](research/data_provider_evaluation.md), [competition evidence](research/league_coverage.md), [sync and quota guide](research/data_synchronization.md), [prediction requirements](research/prediction_data_requirements.md) and [database](docs/architecture/database.md).
+
 ## Run locally
 
-Use Python 3.12, uv, Node 24, npm 11 and Chromium for browser checks. The data and computed reports are included. No TAQTIQ access or football API keys needed. All commands start at the root of this folder. Tested on Linux.
+Use Python 3.12, uv, Node 24, npm 11 and Chromium for browser checks. The data and computed reports are included. The historical and research features require no credentials. The optional current feed needs a backend key. All commands start at the root of this folder. Tested on Linux.
 
 ```sh
 uv sync --frozen
@@ -18,7 +28,7 @@ npm --prefix web run build
 .venv/bin/python -m lab.serve
 ```
 
-Open http://127.0.0.1:3000. The launcher runs a loopback API on port 8765 and the production web client. The default SQLite preview automatically migrates its local shortlist. Open http://127.0.0.1:8765/docs for the API. The service is for one user. Keep it private. The interface's optional Project files action needs a release archive. In a Git checkout, create it with `.venv/bin/python -m scripts.package`. The downloaded ZIP already contains that project's source, tests and evidence. The button is unavailable inside a fresh extracted copy until an archive is prepared.
+Open http://127.0.0.1:3000. The launcher runs a loopback API on port 8765 and the production web client. The default SQLite preview automatically applies both migrations. Open http://127.0.0.1:8765/docs for the API. The service is for one user. Keep it private. The interface's optional Project files action needs a release archive. In a Git checkout, create it with `.venv/bin/python -m scripts.package`. The downloaded ZIP already contains that project's source, tests and evidence. The button is unavailable inside a fresh extracted copy until an archive is prepared.
 
 ### PostgreSQL
 
@@ -41,7 +51,7 @@ npm --prefix web test
 .venv/bin/python -m lab.football.report
 ```
 
-Run `.venv/bin/python scripts/browser_check.py --port 3000` against a running test instance with an empty, disposable shortlist. This browser test writes a bookmark, edits it, reloads and removes it. Run `.venv/bin/python -m scripts.check_postgres` only on a fresh migrated PostgreSQL test database. That check rolls back.
+Run `.venv/bin/python scripts/browser_check.py --port 3000` against a running test instance with an empty, disposable shortlist. This browser test writes a bookmark, edits it, reloads and removes it. On a clean, keyless test instance also run `.venv/bin/python scripts/current_browser.py --port 3000` for the blocked state and isolated mocked browser scenarios. Provider tests exercise mock transport only. Run `.venv/bin/python -m scripts.check_postgres` only on a fresh migrated PostgreSQL test database. That check rolls back.
 
 The backtest refuses to replace differing versioned artifacts. For a new experiment, use a new version in lab/football/data.py. Different math libraries or hardware may produce minute floating-point changes. The pinned environment and archived inputs are the reference. The demonstration replay is verified by tests/test_research.py. Recompute its derived reports with `.venv/bin/python -m lab.behavior.replay` in a working copy. No research command needs to request the target website.
 

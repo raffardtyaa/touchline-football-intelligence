@@ -1,8 +1,14 @@
 # Reading Touchline
 
+**Match explorer** opens on Upcoming. All fixture times use Asia/Jakarta (WIB). Upcoming shows scheduled fixtures, the kickoff countdown and forecast availability. Schedule changes are separate. Live shows provider status, scores and last update. A stale score is historical context only. Finished covers today and two preceding dates by kickoff. Open Fixture details for provider reference and missing fields. Select History to reach the original comparison tool.
+
+**Refresh** updates the selected window within quota. Choose 7, 14 or 30 days and review the expanded last-sync line for freshness, errors, quota and heartbeat. Dates in the filters are inclusive. A longer window requires a refresh when those dates are absent from the cache. No API key means no current verification. Explore history remains available.
+
+**Competition coverage** starts with Indonesia. Switch country and season scope, search by name, then expand a result. Refresh catalog loads season metadata. Sync season results requests earlier regulation-time scores. The independent predictor saves a snapshot only after full eligibility checks. Rechecking a saved fixture does not replace the prediction. A matching full-time result enables an evaluation.
+
 **Match analysis** opens Arsenal v Liverpool on 27 October 2024. The score remains hidden until Show result. The fixture is a retrospective simulation 24 hours before the recorded kickoff. Change match opens the explorer. Choose another goal model to recompute all market panels from that frozen forecast. The badges are original abbreviations. Form runs oldest to newest. Home goals index rows and away goals index columns. Market totals include outcomes outside the visible grid. The low-score correction changes probabilities without changing goal means.
 
-**Match explorer** filters two leagues, three scored seasons and both team names. Compare page requests one ordered batch for the visible page, up to 12 rows, using regression. The prediction history includes 2022/23 validation fixtures. No historical results were added to the forecasts.
+**History** filters two leagues, three scored seasons and both team names. Compare page requests one ordered batch for the visible page, up to 12 rows, using regression. The prediction history includes 2022/23 validation fixtures. No historical results were added to the forecasts.
 
 **Shortlist** saves fixture references and optional private notes for a single local user. Editing a note preserves the save time. Removing a bookmark never deletes a forecast. Save and view only in a private environment.
 

@@ -1,6 +1,6 @@
-# Local API 1.0
+# Local API 1.1
 
-Run from repository root after Alembic upgrade. FastAPI exposes JSON Schema at /openapi.json and a browser explorer at /docs on its loopback port. Private research use only. No external provider calls. A single user owns this database. Keep it on loopback or behind an authenticated private preview. No shared multi-tenant access controls.
+Run from repository root after Alembic upgrade. FastAPI exposes JSON Schema at /openapi.json and a browser explorer at /docs on its loopback port. Private research use only. Historical and research routes stay offline. Only configured current sync operations call API-Football. A single user owns this database. Keep it on loopback or behind an authenticated private preview. No shared multi-tenant access controls.
 
 | Method and path | Contract |
 |---|---|
@@ -14,4 +14,20 @@ Run from repository root after Alembic upgrade. FastAPI exposes JSON Schema at /
 | PUT or DELETE /v1/shortlist/{id} | PUT requires a JSON object with optional note up to 280 characters. Re-saving edits note only. Deletion leaves forecasts untouched. |
 | GET /v1/project | Optional prebuilt archive of committed source and evidence. No database or environment file. |
 
-Probabilities use [0,1]. Dates are ISO 8601 with explicit offsets. 404 means unknown resource. 422 means input validation failed. Model selectors exclude the frequency baseline because it has no goal distribution. Read its 1X2 scores under performance. API-specific timestamps may use either equivalent UTC representation. Individual and batch predictions serialize identically.
+Probabilities use [0,1]. Historical dates are ISO 8601 with explicit offsets. 404 means unknown resource. 422 means input validation failed. Model selectors exclude the frequency baseline because it has no goal distribution. Read its 1X2 scores under performance. API-specific timestamps may use either equivalent UTC representation. Individual and batch predictions serialize identically.
+
+## Current API
+
+All routes below are under /v1/current. GET requests read local cache only. No client accepts a provider key. A valid local HTTP 200 can report blocked, failed, partial or stale upstream state. Check meta and scope results before interpreting arrays. Current instants are UTC Unix seconds. Local calendar scope names refer to Asia/Jakarta.
+
+| Method and path | Contract |
+|---|---|
+| GET /fixtures?view=upcoming&days=7 | view is upcoming, live or finished. days is 1–30 and defaults to the configured horizon. Returns meta, days and matches. Upcoming includes a separate schedule-change population. Read upcoming, confirmed, fresh and as_live before assigning labels. Status uses provider codes. Null scores are unknown. |
+| GET /catalog?country=Indonesia&current=false | Exact country name, empty for all. current defaults true. Lists countries and seasons, coverage values, verification freshness and conditional model support. A season is identified by provider, league and year. |
+| GET /log | Last 50 persisted attempts, newest first. Each includes at, provider, scope, result and row count. Reads, missing keys, locks and cache hits spend no provider calls. |
+| POST /sync?view=upcoming&days=7 | Accepts upcoming, live, finished, catalog or all. Manual synchronous request. Returns safe scope-to-result codes. One date may succeed while another backs off. A missing key returns provider=missing_key without an outbound request. |
+| POST /history/{league}/{season} | Manual FT import for one catalogued provider competition and year. No updates to OpenFootball. |
+| POST /statistics/{key} | Manual final fixture statistics when the season explicitly enables them. Reload the matching fixture to read the stored per-team response. |
+| POST /predict/{key} | Validate and save the first eligible independent snapshot or return a reason. Repeated requests reuse the immutable snapshot. There is no provider request. |
+
+Current keys are 32 lowercase hex characters. Historical IDs remain 16 characters. Malformed paths or view parameters return 422. The server reports meta.state, blocker, last_success, latest event, applicable jobs, expected/fresh counts, quota use, blocked_until and worker heartbeat. Use each job's result and next_at for retry timing. See the [sync guide](../../research/data_synchronization.md) for interpretation.
