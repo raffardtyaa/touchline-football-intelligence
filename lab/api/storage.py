@@ -9,9 +9,11 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from lab.current.schema import register
 from lab.football.data import ROOT, VERSION
+from lab.markets.schema import register as register_markets
 
 metadata = MetaData()
 fixtures, seasons, snapshots, jobs, events, budget = register(metadata)
+sports, links, samples, reports = register_markets(metadata)
 saved = Table(
     "shortlist",
     metadata,

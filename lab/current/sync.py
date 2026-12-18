@@ -30,14 +30,16 @@ def epoch():
     return int(time.time())
 
 
-def where(table):
-    return table.c.provider == PROVIDER
+def where(table, source=PROVIDER):
+    return table.c.provider == source
 
 
-def records(conn, table, *criteria):
+def records(conn, table, *criteria, source=PROVIDER):
     return [
         dict(x)
-        for x in conn.execute(select(table).where(where(table), *criteria)).mappings()
+        for x in conn.execute(
+            select(table).where(where(table, source), *criteria)
+        ).mappings()
     ]
 
 
@@ -222,6 +224,8 @@ def stats(conn, items, key, now):
 
 
 class Sync:
+    source = PROVIDER
+
     def __init__(self, engine, settings=None, transport=None, clock=epoch):
         self.db = engine
         self.cfg = settings or Settings.environment()
@@ -235,7 +239,7 @@ class Sync:
             budget,
             [
                 {
-                    "provider": PROVIDER,
+                    "provider": self.source,
                     "day": 0,
                     "minute": 0,
                     "daily": 0,
@@ -248,30 +252,30 @@ class Sync:
             ],
         )
 
-    def reserve(self, owner):
+    def reserve(self, owner, units=1):
         now = self.clock()
         with self.db.begin() as c:
             locked = c.execute(
                 update(budget)
-                .where(where(budget), budget.c.owner == owner)
+                .where(where(budget, self.source), budget.c.owner == owner)
                 .values(lease=now + 180)
             )
             if locked.rowcount != 1:
                 raise Failure("busy")
-            b = records(c, budget)[0]
+            b = records(c, budget, source=self.source)[0]
             today, minute = now // 86400, now // 60
             d = b["daily"] if b["day"] == today else 0
             m = b["burst"] if b["minute"] == minute else 0
             if b["blocked"] > now:
                 raise Failure("cooldown", b["blocked"] - now)
-            if d >= self.cfg.daily:
+            if d + units > self.cfg.daily:
                 raise Failure("daily_limit", (today + 1) * 86400 - now)
             if m >= self.cfg.minute:
                 raise Failure("minute_limit", (minute + 1) * 60 - now)
             c.execute(
                 update(budget)
-                .where(where(budget))
-                .values(day=today, minute=minute, daily=d + 1, burst=m + 1)
+                .where(where(budget, self.source))
+                .values(day=today, minute=minute, daily=d + units, burst=m + 1)
             )
 
     def limits(self, headers):
@@ -285,7 +289,7 @@ class Sync:
             with self.db.begin() as c:
                 c.execute(
                     update(budget)
-                    .where(where(budget), budget.c.blocked < until)
+                    .where(where(budget, self.source), budget.c.blocked < until)
                     .values(blocked=until)
                 )
 
@@ -295,13 +299,15 @@ class Sync:
             self.initialize(c)
             lock = c.execute(
                 update(budget)
-                .where(where(budget), budget.c.lease <= now)
+                .where(where(budget, self.source), budget.c.lease <= now)
                 .values(lease=now + 180, owner=owner)
             )
             if lock.rowcount != 1:
                 return "busy", {}
-            b = records(c, budget)[0]
-            job = next(iter(records(c, jobs, jobs.c.scope == scope)), {})
+            b = records(c, budget, source=self.source)[0]
+            job = next(
+                iter(records(c, jobs, jobs.c.scope == scope, source=self.source)), {}
+            )
             reason = None
             if b["blocked"] > now:
                 reason = "cooldown"
@@ -316,7 +322,11 @@ class Sync:
             ):
                 reason = "cached" if not job["failures"] else "backoff"
             if reason:
-                c.execute(update(budget).where(where(budget)).values(lease=0, owner=""))
+                c.execute(
+                    update(budget)
+                    .where(where(budget, self.source))
+                    .values(lease=0, owner="")
+                )
             return reason, job
 
     def endpoint(self, scope):
@@ -358,6 +368,25 @@ class Sync:
             }
         return "/fixtures", {"date": scope, "timezone": ZONE}
 
+    def fetch(self, scope, owner):
+        path, params = self.endpoint(scope)
+        return request(
+            self.cfg,
+            path,
+            params,
+            self.transport,
+            lambda: self.reserve(owner),
+            self.limits,
+        )
+
+    def persist(self, c, scope, raw, now):
+        if scope == "catalog":
+            return merge_catalog(c, raw, now)
+        elif scope.startswith("statistics:"):
+            return stats(c, raw, scope.split(":")[1], now)
+        else:
+            return merge(c, raw, scope, now)
+
     def run(self, scope, manual=False):
         if self.cfg.blocker:
             return self.cfg.blocker
@@ -367,35 +396,30 @@ class Sync:
             return reason
         count, retry, result = 0, 0, "ok"
         try:
-            path, params = self.endpoint(scope)
-            raw = request(
-                self.cfg,
-                path,
-                params,
-                self.transport,
-                lambda: self.reserve(owner),
-                self.limits,
-            )
+            raw = self.fetch(scope, owner)
             now = self.clock()
             with self.db.begin() as c:
                 lock = c.execute(
                     update(budget)
-                    .where(where(budget), budget.c.owner == owner)
+                    .where(where(budget, self.source), budget.c.owner == owner)
                     .values(lease=now + 180)
                 )
                 if lock.rowcount != 1:
                     raise Failure("busy")
-                if scope == "catalog":
-                    count = merge_catalog(c, raw, now)
-                elif scope.startswith("statistics:"):
-                    count = stats(c, raw, scope.split(":")[1], now)
-                else:
-                    count = merge(c, raw, scope, now)
+                count = self.persist(c, scope, raw, now)
         except Failure as exc:
             result, retry = exc.code, exc.retry
         except SQLAlchemyError:
             result = "storage_error"
-        except (ValueError, TypeError, KeyError, IndexError, OverflowError, OSError):
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            OverflowError,
+            OSError,
+        ):
             result = "invalid_response"
         if result != "ok":
             now = self.clock()
@@ -408,7 +432,7 @@ class Sync:
         with self.db.begin() as c:
             if not c.execute(
                 update(budget)
-                .where(where(budget), budget.c.owner == owner)
+                .where(where(budget, self.source), budget.c.owner == owner)
                 .values(lease=0, owner="")
             ).rowcount:
                 return "busy"
@@ -422,11 +446,11 @@ class Sync:
             ):
                 c.execute(
                     update(budget)
-                    .where(where(budget), budget.c.blocked < now + wait)
+                    .where(where(budget, self.source), budget.c.blocked < now + wait)
                     .values(blocked=now + wait)
                 )
             entry = {
-                "provider": PROVIDER,
+                "provider": self.source,
                 "scope": scope,
                 "result": result,
                 "rows": count,
@@ -497,7 +521,7 @@ class Sync:
                     self.initialize(c)
                     c.execute(
                         update(budget)
-                        .where(where(budget))
+                        .where(where(budget, self.source))
                         .values(heartbeat=self.clock())
                     )
                 self.refresh("all", stop=stop)

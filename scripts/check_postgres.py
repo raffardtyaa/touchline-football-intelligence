@@ -53,7 +53,22 @@ with engine.connect() as conn, conn.begin() as outer:
         assert "Predictions are immutable" in str(e.orig)
     else:
         raise AssertionError("Snapshot update was accepted")
+    from lab.api.storage import samples
+    from tests.test_markets import ROSTER, Pair, event
+
+    pair = Pair(RollbackOnly())
+    pair.run("sports", ROSTER)
+    pair.run("bookmakers:" + fid, [event()])
+    assert conn.scalar(select(samples.c.event)) == "external-event"
+    with conn.begin_nested() as price_tx:
+        try:
+            conn.execute(samples.update().values(received=0))
+        except DBAPIError as e:
+            assert "immutable" in str(e.orig)
+            price_tx.rollback()
+        else:
+            raise AssertionError("Price update was accepted")
     outer.rollback()
 print(
-    "PostgreSQL shortlist, provider ingestion, forecast and immutability checks passed. All writes rolled back."
+    "PostgreSQL shortlist, provider ingestion, forecast, odds and immutability checks passed. All writes rolled back."
 )

@@ -249,7 +249,7 @@ def coverage(service, country, current):
         }
 
 
-def router(service):
+def router(service, odds=None):
     routes = APIRouter(prefix="/v1/current")
 
     @routes.get("/fixtures")
@@ -258,7 +258,16 @@ def router(service):
 
     @routes.get("/catalog")
     def catalog_view(country: str = "", current: bool = True):
-        return coverage(service, country, current)
+        data = coverage(service, country, current)
+        if odds is not None:
+            from lab.markets.secondary import discovered
+
+            with service.db.connect() as c:
+                active = discovered(c, service.clock())
+            for season in data["seasons"]:
+                sport, state = odds.eligibility(season, active)
+                season["secondary"] = {"sport": sport, "status": state}
+        return data
 
     @routes.get("/log")
     def log():

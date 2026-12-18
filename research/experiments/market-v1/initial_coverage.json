@@ -1,0 +1,24 @@
+{
+  "model_version": "results-v1.0/dc-current-v1",
+  "forecasts": 0,
+  "sources": {
+    "api-football": {
+      "pairs": 0,
+      "scored": 0,
+      "min_past": 30,
+      "min_test": 10,
+      "status": "insufficient_data",
+      "metrics": null,
+      "blend_minus_model_log_loss": null
+    },
+    "the-odds-api": {
+      "pairs": 0,
+      "scored": 0,
+      "min_past": 30,
+      "min_test": 10,
+      "status": "insufficient_data",
+      "metrics": null,
+      "blend_minus_model_log_loss": null
+    }
+  }
+}

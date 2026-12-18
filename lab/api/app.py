@@ -18,6 +18,8 @@ from lab.behavior.replay import (
 from lab.current.api import lifecycle, router
 from lab.current.sync import Sync
 from lab.football.data import ROOT
+from lab.markets.api import market_router
+from lab.markets.secondary import Odds
 
 from .archive import Archive
 from .storage import Shortlist, database
@@ -109,11 +111,13 @@ def archive():
     return Archive()
 
 
-def create_app(engine=None, service=None):
+def create_app(engine=None, service=None, odds=None):
     saved = Shortlist(engine if engine is not None else database())
     current = service or Sync(saved.engine)
-    app = FastAPI(title="Touchline Lab", version="1.1", lifespan=lifecycle(current))
-    app.include_router(router(current))
+    app = FastAPI(title="Touchline Lab", version="1.2", lifespan=lifecycle(current))
+    secondary = odds or Odds(current.db, clock=current.clock)
+    app.include_router(router(current, secondary))
+    app.include_router(market_router(current, secondary))
 
     def require(key):
         if key not in archive().rows:

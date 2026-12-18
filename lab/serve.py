@@ -87,7 +87,12 @@ def main():
                     k: v
                     for k, v in env.items()
                     if k
-                    not in {"API_FOOTBALL_KEY", "DATABASE_URL", "POSTGRES_PASSWORD"}
+                    not in {
+                        "THE_ODDS_API_KEY",
+                        "API_FOOTBALL_KEY",
+                        "DATABASE_URL",
+                        "POSTGRES_PASSWORD",
+                    }
                 },
             )
         )

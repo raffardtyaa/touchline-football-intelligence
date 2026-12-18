@@ -185,6 +185,7 @@ class Coverage(Strict):
     fixtures: dict[str, StrictBool | None] | None = None
     standings: StrictBool | None = None
     odds: StrictBool | None = None
+    injuries: StrictBool | None = None
 
 
 class Season(Strict):
@@ -234,6 +235,7 @@ def catalog(raw, now):
                 "standings": c.standings,
                 "lineups": f.get("lineups"),
                 "odds": c.odds,
+                "injuries": c.injuries,
                 "match_statistics": f.get("statistics_fixtures"),
                 "team_statistics": None,
                 "expected_goals": None,
@@ -292,6 +294,11 @@ def request(settings, path, params, transport, reserve, limits):
                 if "token" in kinds or "key" in kinds or "access" in kinds:
                     raise Failure("authentication", 3600)
                 raise Failure("access_or_parameters", 1800)
+            # Team statistics count fields of a single object, unlike the list endpoints.
+            if path == "/teams/statistics" and isinstance(body.get("response"), dict):
+                if body.get("results") != len(body["response"]):
+                    raise ValueError
+                return [body["response"]] if body["response"] else []
             envelope = Envelope.model_validate(body)
             paging = envelope.paging or {"current": 1, "total": 1}
             if (
