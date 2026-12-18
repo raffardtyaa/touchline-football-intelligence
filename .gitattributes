@@ -1,0 +1,5 @@
+# Preserve the exact bytes used by archive checksums, even on Windows.
+* text=auto eol=lf
+data/historical/** -text
+*.png binary
+*.gz binary

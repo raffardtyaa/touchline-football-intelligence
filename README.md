@@ -66,3 +66,18 @@ Run `.venv/bin/python scripts/browser_check.py --port 3000` against a running te
 The backtest refuses to replace differing versioned artifacts. For a new experiment, use a new version in lab/football/data.py. Different math libraries or hardware may produce minute floating-point changes. The pinned environment and archived inputs are the reference. The demonstration replay is verified by tests/test_research.py. Recompute its derived reports with `.venv/bin/python -m lab.behavior.replay` in a working copy. No research command needs to request the target website.
 
 See the [model card](docs/model_cards/independent_predictor.md), [architecture](docs/architecture/README.md), [API](docs/api/README.md), [public evidence](research/README.md) and [session log](research/PROGRESS.md).
+
+### Windows PowerShell
+
+From the project root with uv, Git and Node.js 24 on PATH, run the following. UTF-8 mode also applies to the backend processes launched by Python.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+uv python install 3.12
+uv sync --frozen --python 3.12
+npm.cmd --prefix web ci --no-audit --no-fund
+npm.cmd --prefix web run build
+.\.venv\Scripts\python.exe -m lab.serve
+```
+
+Open http://127.0.0.1:3000 in your browser. Keep PowerShell open while Touchline runs. Press Ctrl+C to stop. The local SQLite database is created on first launch. The Git checkout preserves the original byte sequences for the historical files. Avoid bulk line-ending conversions in the data directory. For the optional Project files button, run `.\.venv\Scripts\python.exe -m scripts.package` from a Git checkout before starting the service.
