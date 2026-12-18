@@ -24,3 +24,12 @@ Used the existing Next.js lockfile, added self-hosted DM Sans and a formatter, a
 ## M6 · Public research handoff
 
 Added the nine expanded feature reports, scope, evidence index, behavioral and final reports, setup, architecture, offline differential audit and tests. Built the personal preview launcher and source archive tool. API, match, performance, and research endpoints returned 200 on the non-loopback interface. All 20 Python tests passed, with one Starlette test-client deprecation warning. Browser checks passed against the preview. Next verify the exported release under a fresh environment and record final status. No authorized live numerical pairs exist.
+
+## Release verification and next session
+
+The clean extraction of the 154-file project passed uv sync --frozen, 20 Python tests, deterministic report regeneration, npm ci, 2 frontend tests and a production build with TypeScript. The archive passed ZIP integrity checks and the served bytes matched the package. Verified Markdown links and inspected the rendered reliability diagram. Prior evidence, guest cases, original normalized records and stored conditional comparisons are unchanged from d777e02. The preview uses the SQLite adapter for single-user notes and the immutable versioned files for forecasts. PostgreSQL was migrated and separately exercised. No outstanding test failures. The test client reports an httpx deprecation warning and should be reviewed on the next dependency update.
+
+1. Inspect this log, the Git status and the frozen manifest first. Keep the validation selection and existing test set locked.
+2. If legitimately public time-stamped numerical records become available, save them separately. Follow behavioral_reconstruction.md for identity, provenance, public release time and duplicate checks. Start with a small heterogeneous cohort. Do not backfill locked readings, acquire credentials or retry paid interfaces.
+3. Before improving Engine B, predeclare untouched validation and test seasons with source vintages, add another competition and test whether temporal calibration improves the home-win gap. Evaluate alternatives on new data only.
+4. Unresolved scope includes team-to-rate inference, ranking, quota enforcement, retention, league-wide coverage and live differential testing. No internal algorithm has been identified.
