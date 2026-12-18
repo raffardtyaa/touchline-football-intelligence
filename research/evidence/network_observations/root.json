@@ -1,0 +1,385 @@
+{
+  "at": "2026-12-18T06:09:23+00:00",
+  "timings": [
+    [
+      "/",
+      512,
+      3384
+    ],
+    [
+      "/brand/taqtiq-wordmark.png",
+      94,
+      300
+    ],
+    [
+      "/assets/index-CjYhwXrG.js",
+      0,
+      0
+    ],
+    [
+      "/assets/vendor-react-DhEz86-d.js",
+      0,
+      0
+    ],
+    [
+      "/assets/lib-hCupuurl.js",
+      0,
+      0
+    ],
+    [
+      "/assets/components-I9nBy4U7.js",
+      0,
+      0
+    ],
+    [
+      "/assets/components-CFYewYNh.css",
+      0,
+      0
+    ],
+    [
+      "/assets/index-CIkcUIY8.css",
+      0,
+      0
+    ],
+    [
+      "/boot-watchdog.js",
+      104,
+      4024
+    ],
+    [
+      "/assets/foto/bola-malam.webp",
+      122,
+      21666
+    ],
+    [
+      "/assets/foto/fans-malam.webp",
+      167,
+      23830
+    ],
+    [
+      "/api/public/popular-matches",
+      1007,
+      2420
+    ],
+    [
+      "/api/dashboard/top-scorers",
+      540,
+      347
+    ],
+    [
+      "/api/member/home-preferences",
+      535,
+      347
+    ],
+    [
+      "/api/public/popular-matches",
+      2014,
+      2337
+    ],
+    [
+      "/api/public/popular-matches",
+      3032,
+      2337
+    ],
+    [
+      "/api/public/popular-matches",
+      4008,
+      2337
+    ],
+    [
+      "/api/public/popular-matches",
+      5009,
+      2337
+    ],
+    [
+      "/api/admin/status",
+      683,
+      343
+    ],
+    [
+      "/api/member/me",
+      533,
+      349
+    ],
+    [
+      "/brand/favicon-blue.png",
+      141,
+      300
+    ]
+  ],
+  "records": [
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "document",
+      "path": "/",
+      "status": 200,
+      "static_bytes": 7859
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "script",
+      "path": "/assets/index-CjYhwXrG.js",
+      "status": 200,
+      "mapReference": false,
+      "bytes": 3712
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "script",
+      "path": "/assets/vendor-react-DhEz86-d.js",
+      "status": 200,
+      "mapReference": false,
+      "bytes": 141796
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "script",
+      "path": "/assets/lib-hCupuurl.js",
+      "status": 200,
+      "mapReference": false,
+      "bytes": 94509
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "script",
+      "path": "/assets/components-I9nBy4U7.js",
+      "status": 200,
+      "mapReference": false,
+      "bytes": 313304
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "stylesheet",
+      "path": "/assets/components-CFYewYNh.css",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "stylesheet",
+      "path": "/assets/index-CIkcUIY8.css",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "image",
+      "path": "/brand/taqtiq-wordmark.png",
+      "status": 304
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "script",
+      "path": "/boot-watchdog.js",
+      "status": 200,
+      "mapReference": false,
+      "bytes": 9755
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "image",
+      "path": "/assets/foto/bola-malam.webp",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "image",
+      "path": "/assets/foto/fans-malam.webp",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "other",
+      "path": "/brand/favicon-blue.png",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "[unclassified]",
+      "status": 401
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/member/me",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:12+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "[unclassified]",
+      "status": 401
+    },
+    {
+      "at": "2026-12-18T06:09:13+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/admin/status",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T06:09:13+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/public/popular-matches",
+      "status": 200,
+      "shape": {
+        "generatedAt": "str",
+        "matchdayEndsAt": "str",
+        "count": "int",
+        "matches": [
+          24,
+          {
+            "id": "str",
+            "home": "str",
+            "away": "str",
+            "homeLogo": "str",
+            "awayLogo": "str",
+            "league": "str",
+            "leagueLogo": "str",
+            "venue": "str",
+            "kickoff": "str",
+            "kickoffTbd": "bool",
+            "tone": "str",
+            "img": "str"
+          }
+        ]
+      },
+      "sha256": "c1c3077731659c8f1e321453e77ab53bdf04702e7e1391e09f6f060a4cda6388"
+    },
+    {
+      "at": "2026-12-18T06:09:14+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/public/popular-matches",
+      "status": 200,
+      "shape": {
+        "generatedAt": "str",
+        "matchdayEndsAt": "str",
+        "count": "int",
+        "matches": [
+          24,
+          {
+            "id": "str",
+            "home": "str",
+            "away": "str",
+            "homeLogo": "str",
+            "awayLogo": "str",
+            "league": "str",
+            "leagueLogo": "str",
+            "venue": "str",
+            "kickoff": "str",
+            "kickoffTbd": "bool",
+            "tone": "str",
+            "img": "str"
+          }
+        ]
+      },
+      "sha256": "2f701f343085d2be6182c03d305b268a6a9c76b1d8a783dca10513a3978735e6"
+    },
+    {
+      "at": "2026-12-18T06:09:15+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/public/popular-matches",
+      "status": 200,
+      "shape": {
+        "generatedAt": "str",
+        "matchdayEndsAt": "str",
+        "count": "int",
+        "matches": [
+          24,
+          {
+            "id": "str",
+            "home": "str",
+            "away": "str",
+            "homeLogo": "str",
+            "awayLogo": "str",
+            "league": "str",
+            "leagueLogo": "str",
+            "venue": "str",
+            "kickoff": "str",
+            "kickoffTbd": "bool",
+            "tone": "str",
+            "img": "str"
+          }
+        ]
+      },
+      "sha256": "a0717db1c928eb91dae0f669d1b73fe51fdb1a1d2536167c4a6dbd3068049c73"
+    },
+    {
+      "at": "2026-12-18T06:09:16+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/public/popular-matches",
+      "status": 200,
+      "shape": {
+        "generatedAt": "str",
+        "matchdayEndsAt": "str",
+        "count": "int",
+        "matches": [
+          24,
+          {
+            "id": "str",
+            "home": "str",
+            "away": "str",
+            "homeLogo": "str",
+            "awayLogo": "str",
+            "league": "str",
+            "leagueLogo": "str",
+            "venue": "str",
+            "kickoff": "str",
+            "kickoffTbd": "bool",
+            "tone": "str",
+            "img": "str"
+          }
+        ]
+      },
+      "sha256": "ebfafec8cb7840423714f6879cdd16ec9e2efd99b4e91b34f26a39732ae30055"
+    },
+    {
+      "at": "2026-12-18T06:09:17+00:00",
+      "method": "GET",
+      "kind": "fetch",
+      "path": "/api/public/popular-matches",
+      "status": 200,
+      "shape": {
+        "generatedAt": "str",
+        "matchdayEndsAt": "str",
+        "count": "int",
+        "matches": [
+          24,
+          {
+            "id": "str",
+            "home": "str",
+            "away": "str",
+            "homeLogo": "str",
+            "awayLogo": "str",
+            "league": "str",
+            "leagueLogo": "str",
+            "venue": "str",
+            "kickoff": "str",
+            "kickoffTbd": "bool",
+            "tone": "str",
+            "img": "str"
+          }
+        ]
+      },
+      "sha256": "bbb45fff73a417a6dcc4003507cedab535a18217fc5763e4d0c4ecb6ef99e8c2"
+    }
+  ]
+}

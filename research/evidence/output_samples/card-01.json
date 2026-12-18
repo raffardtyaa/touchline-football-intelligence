@@ -1,0 +1,25 @@
+{
+  "observation_id": "DEMO-001", "observed_at": "2026-12-18T06:13:35.660106Z",
+  "target_url": "https://taqtiq.dev/manual/kartu-manual-baru.webp",
+  "competition": "La Liga", "home_team": "Barcelona", "away_team": "Real Sociedad",
+  "match_date": "2026-12-20", "kickoff": "2026-12-20T03:00:00+07:00",
+  "interaction_context": {"source":"marketing_example","page":"/harga","live":false,"prediction_timestamp":null},
+  "input_fields": {},
+  "context_as_displayed":{"venue":"Camp Nou","rank":[1,6],"points":[48,25],"data_confidence":"Tinggi",
+    "home_at_home":{"games":8,"wins":8,"gf":35,"ga":7},"home_last_five_all":{"gf":17,"ga":3},
+    "away_on_road":{"games":8,"wins":3,"losses":5,"ga":19},"h2h_last_ten":[7,0,3]},
+  "output_fields": {
+    "xg":{"home":3.10,"away":1.00,"total":4.10},
+    "probabilities":{"home":0.788,"not_home":0.212,"home_under25":0.131,"under25":0.224,
+      "home_or_draw_over15":0.844,"home_ge2":0.815,"over25":0.776,
+      "home_over25":0.657,"btts_yes":0.604,"home_minus15":0.603,
+      "home_ge3":0.599,"over35":0.586,"over25_btts":0.552,
+      "score_3_1":0.082,"score_3_0":0.082,"score_2_1":0.080,
+      "total_0":0.017,"total_1":0.068,"total_2":0.139,"total_3":0.190,"total_4plus":0.586},
+    "model_odds":{"home_or_draw_over15":1.18,"home_ge2":1.23,"over25":1.29,"home_over25":1.52,"btts_yes":1.66,"home_minus15":1.66,"home_ge3":1.67,"over35":1.71,"over25_btts":1.81},
+    "modes":{"Aman":["home_or_draw_over15","home_ge2","over25"],"Seimbang":["home_over25","btts_yes","home_minus15"],"Berani":["home_ge3","over35","over25_btts"]},
+    "primary":"home_over25"
+  },
+  "evidence_ids":["E08","E09"],"confidence":95,
+  "notes":"Manual transcription of an illustrated example. No user input, live result or actual fixture asserted. One decimal percent precision. Repeated primary counted once."
+}

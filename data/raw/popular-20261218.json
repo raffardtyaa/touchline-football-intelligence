@@ -1,0 +1,198 @@
+{
+  "observed_at": "2026-12-18T06:09:03+00:00",
+  "generatedAt": "2026-12-18T06:09:03.437Z",
+  "matches": [
+    {
+      "home": "Persik Kediri",
+      "away": "Java United",
+      "league": "Liga 1 Indonesia",
+      "venue": "Brawijaya Stadium",
+      "kickoff": "2026-12-18T08:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "RANS Nusantara",
+      "away": "Persis Solo",
+      "league": "Liga 2",
+      "venue": "Pakansari Stadium",
+      "kickoff": "2026-12-18T08:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Bali United",
+      "away": "PSIM Yogyakarta",
+      "league": "Liga 1 Indonesia",
+      "venue": "Kapten I Wayan Dipta Stadium",
+      "kickoff": "2026-12-18T12:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Persita",
+      "away": "Persebaya Surabaya",
+      "league": "Liga 1 Indonesia",
+      "venue": "Utama Sport Center Kelapa Dua",
+      "kickoff": "2026-12-18T12:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Al Taliya",
+      "away": "Al Ittihad",
+      "league": "Premier League (Suriah)",
+      "venue": null,
+      "kickoff": "2026-12-18T12:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Al Khaleej Saihat",
+      "away": "Al Diriyah",
+      "league": "Saudi Pro League",
+      "venue": "Prince Mohammed Bin Fahd Stadium",
+      "kickoff": "2026-12-18T13:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Al-Ittihad",
+      "away": "Al Bashaer Club",
+      "league": "Premier League (Libya)",
+      "venue": "Tripoli International Stadium",
+      "kickoff": "2026-12-18T13:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Al Hilal Port Sudan",
+      "away": "Al Merreikh Port Sudan",
+      "league": "Premier League (Sudan)",
+      "venue": null,
+      "kickoff": "2026-12-18T14:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Al Taawon",
+      "away": "Al-Faisaly FC",
+      "league": "Saudi Pro League",
+      "venue": "Al-Taawoun Stadium",
+      "kickoff": "2026-12-18T14:45:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Military Union SC",
+      "away": "Al Hilal",
+      "league": "Premier League (Libya)",
+      "venue": null,
+      "kickoff": "2026-12-18T16:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Nimes",
+      "away": "Cannes",
+      "league": "Coupe De France",
+      "venue": "Stade des Antonins",
+      "kickoff": "2026-12-18T17:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Nice",
+      "away": "Toulouse",
+      "league": "Coupe De France",
+      "venue": "Allianz Riviera",
+      "kickoff": "2026-12-18T17:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Reims",
+      "away": "Rouen",
+      "league": "Coupe De France",
+      "venue": "Stade Auguste-Delaune",
+      "kickoff": "2026-12-18T17:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Amed",
+      "away": "G\u00f6ztepe",
+      "league": "S\u00fcper Lig",
+      "venue": "Diyarbakir Stadium",
+      "kickoff": "2026-12-18T17:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Frosinone",
+      "away": "Lazio",
+      "league": "Serie A",
+      "venue": "PSC Arena",
+      "kickoff": "2026-12-18T17:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Waalwijk",
+      "away": "Jong Ajax",
+      "league": "Eerste Divisie",
+      "venue": "Mandemakers Stadion",
+      "kickoff": "2026-12-18T19:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Bayern M\u00fcnchen",
+      "away": "Werder Bremen",
+      "league": "Bundesliga",
+      "venue": "Allianz Arena",
+      "kickoff": "2026-12-18T19:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Lecce",
+      "away": "Inter",
+      "league": "Serie A",
+      "venue": "Stadio Via del Mare",
+      "kickoff": "2026-12-18T19:45:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Antwerp",
+      "away": "OH Leuven",
+      "league": "Belgian Pro League",
+      "venue": "Bosuilstadion",
+      "kickoff": "2026-12-18T19:45:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Brentford",
+      "away": "Newcastle",
+      "league": "Premier League",
+      "venue": "Gtech Community Stadium",
+      "kickoff": "2026-12-19T12:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Sevilla",
+      "away": "Racing Santander",
+      "league": "La Liga",
+      "venue": "Estadio Ram\u00f3n S\u00e1nchez-Pizju\u00e1n",
+      "kickoff": "2026-12-19T13:00:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "Liverpool",
+      "away": "Tottenham Hotspur",
+      "league": "Premier League",
+      "venue": null,
+      "kickoff": "2026-12-19T17:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "RB Leipzig",
+      "away": "Borussia Dortmund",
+      "league": "Bundesliga",
+      "venue": null,
+      "kickoff": "2026-12-19T17:30:00.000Z",
+      "kickoffTbd": false
+    },
+    {
+      "home": "AS Roma",
+      "away": "Juventus",
+      "league": "Serie A",
+      "venue": null,
+      "kickoff": "2026-12-19T19:45:00.000Z",
+      "kickoffTbd": false
+    }
+  ]
+}

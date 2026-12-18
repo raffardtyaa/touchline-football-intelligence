@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:12:49.806143+00:00",
+  "path": "/prediction-engine",
+  "document": 200,
+  "title": "TAQTIQ: Mesin Prediksi",
+  "duration_ms": 679,
+  "links": [
+    "/",
+    "/prediction-engine",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/team-analysis",
+    "/parlay-builder",
+    "/results",
+    "/favorites",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/prediction-engine",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

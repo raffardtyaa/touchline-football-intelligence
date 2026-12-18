@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-18T06:12:32.748520+00:00",
+  "path": "/kontak",
+  "document": 200,
+  "title": "TAQTIQ: Kontak",
+  "duration_ms": 906,
+  "links": [
+    "/",
+    "/mulai",
+    "/kontak",
+    "/checkout",
+    "/privasi"
+  ],
+  "member_shell": false,
+  "requests": [
+    [
+      "GET",
+      "/kontak",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

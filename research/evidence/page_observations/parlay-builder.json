@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-18T06:12:58.802746+00:00",
+  "path": "/parlay-builder",
+  "document": 200,
+  "title": "TAQTIQ: PREDICTION ENGINE",
+  "duration_ms": 971,
+  "links": [
+    "/",
+    "/parlay-builder",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/team-analysis",
+    "/results",
+    "/favorites",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/parlay-builder",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

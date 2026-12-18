@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:13:07.658196+00:00",
+  "path": "/results",
+  "document": 200,
+  "title": "TAQTIQ: Hasil",
+  "duration_ms": 456,
+  "links": [
+    "/",
+    "/results",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/team-analysis",
+    "/parlay-builder",
+    "/favorites",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/results",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

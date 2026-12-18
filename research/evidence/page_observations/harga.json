@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-18T06:12:15.789934+00:00",
+  "path": "/harga",
+  "document": 200,
+  "title": "TAQTIQ: Harga & Paket",
+  "duration_ms": 1595,
+  "links": [
+    "/",
+    "/harga",
+    "/privasi",
+    "/kontak"
+  ],
+  "member_shell": false,
+  "requests": [
+    [
+      "GET",
+      "/harga",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

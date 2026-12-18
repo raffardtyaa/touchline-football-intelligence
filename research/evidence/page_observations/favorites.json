@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:13:16.105462+00:00",
+  "path": "/favorites",
+  "document": 200,
+  "title": "TAQTIQ: Favorit",
+  "duration_ms": 259,
+  "links": [
+    "/",
+    "/favorites",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/team-analysis",
+    "/parlay-builder",
+    "/results",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/favorites",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

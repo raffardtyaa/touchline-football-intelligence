@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:13:24.350453+00:00",
+  "path": "/profil",
+  "document": 200,
+  "title": "TAQTIQ: Profil Member",
+  "duration_ms": 250,
+  "links": [
+    "/",
+    "/profil",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/team-analysis",
+    "/parlay-builder",
+    "/results",
+    "/favorites",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/profil",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

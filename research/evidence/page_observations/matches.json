@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:13:32.661420+00:00",
+  "path": "/matches",
+  "document": 200,
+  "title": "TAQTIQ: Pusat Pertandingan",
+  "duration_ms": 291,
+  "links": [
+    "/",
+    "/matches",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/team-analysis",
+    "/parlay-builder",
+    "/results",
+    "/favorites",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/matches",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

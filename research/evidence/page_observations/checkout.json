@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-18T06:12:24.016330+00:00",
+  "path": "/checkout",
+  "document": 200,
+  "title": "TAQTIQ: Checkout",
+  "duration_ms": 327,
+  "links": [
+    "/",
+    "/checkout",
+    "/privasi",
+    "/kontak"
+  ],
+  "member_shell": false,
+  "requests": [
+    [
+      "GET",
+      "/checkout",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}

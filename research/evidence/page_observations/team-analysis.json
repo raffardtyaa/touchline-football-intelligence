@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-18T06:12:41.181284+00:00",
+  "path": "/team-analysis",
+  "document": 200,
+  "title": "TAQTIQ: Analisis Tim",
+  "duration_ms": 365,
+  "links": [
+    "/",
+    "/team-analysis",
+    "/mulai",
+    "/today",
+    "/leagues",
+    "/evaluation",
+    "/prediction-engine",
+    "/parlay-builder",
+    "/results",
+    "/favorites",
+    "/profil",
+    "/harga",
+    "/checkout",
+    "/kontak",
+    "/privasi",
+    "/matches"
+  ],
+  "member_shell": true,
+  "requests": [
+    [
+      "GET",
+      "/team-analysis",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      401
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "other site request",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ],
+    [
+      "GET",
+      "/api/public/popular-matches",
+      200
+    ]
+  ]
+}
