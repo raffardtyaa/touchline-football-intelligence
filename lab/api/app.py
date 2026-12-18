@@ -15,6 +15,8 @@ from lab.behavior.replay import (
     guest,
     sample,
 )
+from lab.current.api import lifecycle, router
+from lab.current.sync import Sync
 from lab.football.data import ROOT
 
 from .archive import Archive
@@ -107,9 +109,11 @@ def archive():
     return Archive()
 
 
-def create_app(engine=None):
-    app = FastAPI(title="Touchline Lab", version="1.0")
+def create_app(engine=None, service=None):
     saved = Shortlist(engine if engine is not None else database())
+    current = service or Sync(saved.engine)
+    app = FastAPI(title="Touchline Lab", version="1.1", lifespan=lifecycle(current))
+    app.include_router(router(current))
 
     def require(key):
         if key not in archive().rows:

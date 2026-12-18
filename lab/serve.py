@@ -83,7 +83,12 @@ def main():
                     str(args.port),
                 ],
                 cwd=ROOT / "web",
-                env=env,
+                env={
+                    k: v
+                    for k, v in env.items()
+                    if k
+                    not in {"API_FOOTBALL_KEY", "DATABASE_URL", "POSTGRES_PASSWORD"}
+                },
             )
         )
         while all(p.poll() is None for p in children):

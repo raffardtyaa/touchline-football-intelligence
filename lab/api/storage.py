@@ -7,9 +7,11 @@ from sqlalchemy import Column, MetaData, String, Table, create_engine, delete, s
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
+from lab.current.schema import register
 from lab.football.data import ROOT, VERSION
 
 metadata = MetaData()
+fixtures, seasons, snapshots, jobs, events, budget = register(metadata)
 saved = Table(
     "shortlist",
     metadata,
