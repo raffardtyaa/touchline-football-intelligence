@@ -989,3 +989,81 @@ input[type="range"] {
     min-width: 0;
   }
 }
+.provider-strip,
+.market-panel {
+  background: #f4f8f6;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px;
+  margin: 16px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.provider-strip .caption,
+.market-panel .caption,
+.endpoint-grid .caption {
+  margin-top: 6px;
+}
+.market-area {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.endpoint-grid > div {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 13px;
+  min-width: 0;
+}
+.endpoint-grid small {
+  font-size: 12px;
+}
+.endpoint-grid summary {
+  font-size: 12px;
+  padding-top: 7px;
+}
+.catalog-list {
+  max-height: 230px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.market-panel table,
+.endpoint-grid table {
+  font-size: 12px;
+}
+.quote-grid {
+  margin-top: 10px;
+  white-space: nowrap;
+  background: white;
+}
+.quote-grid td:first-child {
+  vertical-align: top;
+}
+.quote-grid td {
+  padding: 10px 8px;
+}
+.market-panel td,
+.market-panel th {
+  text-transform: capitalize;
+}
+.market-panel .note {
+  width: 100%;
+  max-width: 240px;
+}
+@media (max-width: 730px) {
+  .market-panel,
+  .provider-strip {
+    padding: 12px;
+  }
+  .market-panel .filters label {
+    min-width: 0;
+  }
+}

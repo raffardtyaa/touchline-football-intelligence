@@ -73,6 +73,7 @@ export type Season = {
   capabilities: Record<string, boolean | null>;
   verified: boolean;
   prediction_readiness: string;
+  secondary?: { status: string; sport: string | null };
 };
 export type Catalog = { meta: Meta; countries: string[]; seasons: Season[] };
 export const instant = (x: number | null) =>
@@ -106,6 +107,16 @@ export const describe = (x: string) =>
   (
     ({
       missing_key: "API key required",
+      verified_active: "Active sport verified",
+      sports_check_required: "Verify sports first",
+      no_verified_mapping: "No verified competition mapping",
+      sport_inactive_or_absent: "Sport inactive or unlisted",
+      no_verified_event: "No verified fixture match",
+      ambiguous_event: "Multiple matching events",
+      catalog_required: "Refresh the competition catalog",
+      prematch_only: "Pre-match only",
+      no_records: "No records returned",
+      stale_fixture: "Refresh the fixture first",
       invalid_key: "Invalid key format",
       provider_disabled: "Provider disabled",
       authentication: "Authentication failed",

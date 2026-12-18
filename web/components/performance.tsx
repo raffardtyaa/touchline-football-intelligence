@@ -1,3 +1,4 @@
+import { MarketValidation } from "./markets";
 import { useEffect, useState } from "react";
 import { api, pct } from "./domain";
 import { Select, Title } from "./atoms";
@@ -207,6 +208,7 @@ export function Performance() {
               prior results enter after an assumed 48-hour delay.
             </p>
           </article>
+          <MarketValidation />
         </>
       ) : (
         <p>Loading results…</p>

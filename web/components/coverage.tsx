@@ -1,3 +1,4 @@
+import { SportsCoverage } from "./markets";
 import { useEffect, useState } from "react";
 import { Globe2, RefreshCw } from "lucide-react";
 import { Select } from "./atoms";
@@ -69,6 +70,7 @@ export function Coverage() {
           Refresh catalog
         </button>
       </div>
+      <SportsCoverage updated={() => bump((x) => x + 1)} />
       <div className="filters">
         <Select
           label="Catalog country"
@@ -163,6 +165,13 @@ export function Coverage() {
                     </dd>
                   </div>
                 ))}
+                <div>
+                  <dt>The Odds API</dt>
+                  <dd>
+                    {describe(r.secondary?.status || "unverified")}
+                    {r.secondary?.sport ? " · " + r.secondary.sport : ""}
+                  </dd>
+                </div>
                 <div>
                   <dt>Prediction readiness</dt>
                   <dd>{r.prediction_readiness}</dd>

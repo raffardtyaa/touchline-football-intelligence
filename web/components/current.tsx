@@ -1,3 +1,4 @@
+import { MarketPanel } from "./markets";
 import {
   useEffect,
   useState,
@@ -392,9 +393,9 @@ function Current({ view, history }: { view: View; history: () => void }) {
               >
                 API-Football dashboard
               </a>
-              . Set FOOTBALL_DATA_PROVIDER to api-football and API_FOOTBALL_KEY
-              in the private backend environment. Restart Touchline, then
-              refresh coverage and fixtures. Keep the key out of this page.
+              . Set the provider and key in the private backend environment.
+              Restart Touchline, then refresh coverage and fixtures. Keep the
+              key out of this page.
             </p>
           </details>
         </article>
@@ -666,6 +667,12 @@ function FixtureCard({
           {notice}
         </p>
       )}
+      <MarketPanel
+        key={[m.id, m.home_id, m.away_id, m.kickoff].join("-")}
+        match={m}
+        now={now}
+        stale={isStale}
+      />
       <details>
         <summary>Fixture details</summary>
         <p className="caption">
