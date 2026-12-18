@@ -20,3 +20,7 @@ Implemented versioned FastAPI API, Pydantic response validation, SQLAlchemy shor
 ## M5 · Touchline research interface
 
 Used the existing Next.js lockfile, added self-hosted DM Sans and a formatter, and built responsive match, explorer, shortlist, performance and evidence views. Added UI guide and Playwright checks. Two Node tests passed. Next production build and type checking passed. Reviewed desktop and mobile screenshots. The initial browser check misquoted the frozen Elo number, corrected the assertion to read the snapshot. Browser checks passed at 1366, 1024, 768, 390 and 320 pixels, with model switching, outcome reveal, shortlist editing after reload, filters, batch, calibration and research scenario. Remaining tasks are the feature-specific reports, local launch and delivery checks. No private TAQTIQ activity.
+
+## M6 · Public research handoff
+
+Added the nine expanded feature reports, scope, evidence index, behavioral and final reports, setup, architecture, offline differential audit and tests. Built the personal preview launcher and source archive tool. API, match, performance, and research endpoints returned 200 on the non-loopback interface. All 20 Python tests passed, with one Starlette test-client deprecation warning. Browser checks passed against the preview. Next verify the exported release under a fresh environment and record final status. No authorized live numerical pairs exist.
